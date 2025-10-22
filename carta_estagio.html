@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Carta de Estágio - IMCL</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 600px;
+      background: white;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #003366;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      background-color: #003366;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #00509e;
+    }
+
+    .success {
+      background-color: #e0fbe0;
+      color: #196619;
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      margin-top: 15px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Sistema de Gestão de Estágios - IMCL</header>
+
+  <div class="container">
+    <h2>Solicitação de Carta de Estágio</h2>
+
+    <form id="formCarta">
+      <label>Nome Completo do Estudante</label>
+      <input type="text" id="nome" placeholder="Ex: José António Chitunda" required>
+
+      <label>Curso</label>
+      <select id="curso" required>
+        <option value="">-- Selecionar curso --</option>
+        <option>Gestão</option>
+        <option>Contabilidade</option>
+        <option>Informática</option>
+        <option>Comércio</option>
+      </select>
+
+      <label>Turma</label>
+      <input type="text" id="turma" placeholder="Ex: 12ª Classe - B" required>
+
+      <label>Nome da Empresa</label>
+      <input type="text" id="empresa" placeholder="Nome da empresa onde fará o estágio" required>
+
+      <label>Endereço da Empresa</label>
+      <textarea id="endereco" rows="2" placeholder="Ex: Rua 12 de Julho, Luanda" required></textarea>
+
+      <label>Contacto da Empresa</label>
+      <input type="text" id="contacto" placeholder="Ex: 923 000 000" required>
+
+      <button type="submit">Gerar Pedido de Carta</button>
+    </form>
+
+    <div id="mensagem" class="success">
+      ✅ Pedido de carta enviado com sucesso! Aguarde aprovação da coordenação.
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Instituto Médio Comercial de Luanda - Sistema de Estágios
+  </footer>
+
+  <script>
+    // Simula envio de dados e mostra mensagem de sucesso
+    const form = document.getElementById('formCarta');
+    const msg = document.getElementById('mensagem');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Aqui, futuramente, o JavaScript enviaria os dados ao servidor (backend)
+      msg.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
